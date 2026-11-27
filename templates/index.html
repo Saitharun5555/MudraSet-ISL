@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MudraSet — Indian Sign Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">M</span><span>MudraSet<span class="brand-sub">INDIAN SIGN LANGUAGE</span></span></a><nav><a href="#detector">Live detector</a><a href="#guide">Sign guide</a><span class="status-pill"><i></i> Local processing</span></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">ACCESSIBILITY · COMPUTER VISION</div><h1>Let your hands<br><em>do the talking.</em></h1><p>A webcam-based Indian Sign Language recognizer for a focused set of everyday signs, with a quick-reference learning guide.</p><a class="primary-link" href="#detector">Open live detector <span>↘</span></a><div class="hero-note">Built for learning and demonstration · Not a certified interpreter</div></section>
+<section class="detector-section" id="detector">
+  <div class="section-heading"><div><div class="eyebrow">01 / LIVE RECOGNITION</div><h2>Sign detector</h2></div><div class="model-state" id="modelState"><i></i><span>Checking model…</span></div></div>
+  <div class="detector-grid">
+    <div class="camera-card"><div class="camera-head"><span>CAMERA INPUT</span><span id="cameraState">Camera off</span></div><div class="video-wrap"><video id="webcam" autoplay playsinline muted></video><canvas id="overlay"></canvas><div class="camera-placeholder" id="placeholder"><div class="camera-icon">⌁</div><b>Your camera preview</b><span>Start the camera to begin</span></div><div class="live-tag" id="liveTag"><i></i> LIVE</div></div><div class="camera-controls"><button class="btn-primary" id="startBtn">Start camera</button><button class="btn-secondary" id="stopBtn" disabled>Stop</button><label class="toggle"><input type="checkbox" id="mirrorToggle" checked><span></span> Mirror</label></div><p class="camera-hint">Keep your hand(s) visible, use even lighting, and hold a sign briefly.</p></div>
+    <div class="result-card"><div class="result-top"><span>RECOGNITION OUTPUT</span><span class="dot-status">● READY</span></div><div class="prediction-label">CURRENT SIGN</div><div class="prediction" id="prediction">—</div><div class="confidence-row"><span>Confidence</span><b id="confidence">0%</b></div><div class="confidence-track"><div id="confidenceBar"></div></div><div class="result-divider"></div><div class="prediction-label">TOP MATCHES</div><div id="topMatches" class="matches"><div class="empty-match">Predictions will appear here.</div></div><div class="result-divider"></div><div class="prediction-label">SENTENCE BUILDER</div><div id="sentence" class="sentence">Your confirmed signs will appear here.</div><div class="sentence-actions"><button id="addBtn" class="btn-secondary" disabled>Add sign</button><button id="clearBtn" class="text-button">Clear sentence</button></div><div class="disclaimer">The base pretrained model recognizes 11 isolated labels. Train additional signs with your own samples using the collection panel below; this is not automatic phrase translation.</div></div>
+  </div>
+</section>
+<section class="guide-section" id="collect">
+  <div class="section-heading"><div><div class="eyebrow">02 / EXPAND THE VOCABULARY</div><h2>Teach MudraSet a new sign</h2></div><p class="guide-intro">The pretrained model does not contain every conversational phrase. Record examples from a fluent ISL signer, then train a personal add-on model.</p></div>
+  <div class="collect-card"><h3>Collect a sign sample</h3><p>Start the camera, hold one sign clearly in frame, enter its short label (for example <b>thank you</b>), and save a sample. Collect at least 12 varied samples per label, changing distance, lighting and signer position.</p><div class="collect-row"><input id="customLabel" maxlength="48" placeholder="Sign label, e.g. how are you"><button id="captureSample" class="btn-primary" disabled>Save current hand sample</button></div><div class="collect-status" id="collectStatus">Start the camera and show a hand sign to collect samples.</div><div class="collect-status" id="customCounts">No custom samples collected yet.</div><p><b>Train after collecting:</b> stop the server, run <code>python train_custom.py</code> in the project folder, then start the server again. The custom model is used as a supplemental vocabulary.</p></div>
+</section>
+<section class="guide-section" id="guide"><div class="section-heading"><div><div class="eyebrow">03 / QUICK REFERENCE</div><h2>Everyday sign guide</h2></div><p class="guide-intro">Browse useful words and phrases. Open the linked dictionary entry to see the sign demonstrated; signs can vary by region and context.</p></div>
+  <div class="guide-toolbar"><div class="searchbox">⌕ <input id="guideSearch" placeholder="Search words or phrases…"></div><div class="guide-count" id="guideCount">20 references</div></div>
+  <div class="guide-table-wrap"><table><thead><tr><th>WORD / PHRASE</th><th>USE</th><th>LEARN THE SIGN</th></tr></thead><tbody id="guideRows"></tbody></table></div>
+  <div class="guide-foot">Reference source: Indian Sign Language dictionary. This table is for learning; it does not imply that every listed item is recognized by the live model.</div>
+</section>
+<section class="how-section"><div><div class="eyebrow">04 / HOW IT WORKS</div><h2>Simple pipeline.<br><em>Real model.</em></h2></div><div class="steps"><div><b>01</b><span><strong>Webcam</strong><small>Capture hand movement in your browser.</small></span></div><div><b>02</b><span><strong>Hand landmarks</strong><small>MediaPipe tracks 21 points per hand.</small></span></div><div><b>03</b><span><strong>Pretrained classifier</strong><small>An MLP trained on an INCLUDE-50 ISL subset predicts one of 11 labels.</small></span></div></div></section>
+</main><footer><span>© 2026 MudraSet</span><span>Made for learning, prototyping and accessibility awareness.</span></footer>
+</body></html>
